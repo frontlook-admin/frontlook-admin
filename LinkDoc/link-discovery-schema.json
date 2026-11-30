@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FrontLook Service Discovery Schema",
+  "description": "Schema for validating FrontLook service discovery JSON documents (Link.json).",
+  "type": "object",
+  "required": [
+    "ApiLinks"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "ttlSeconds": {
+      "type": "integer"
+    },
+    "Signature": {
+      "type": "string"
+    },
+    "ApiLinks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "An entry mapping product keys to their endpoint links or configurations.",
+        "additionalProperties": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/productDefinition"
+              }
+            },
+            {
+              "$ref": "#/definitions/productDefinition"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "definitions": {
+    "productDefinition": {
+      "type": "object",
+      "properties": {
+        "Active": {
+          "type": "string",
+          "description": "Priority order of active endpoints separated by pipes, e.g., 'D2|R1|D1'."
+        },
+        "Links": {
+          "oneOf": [
+            {
+              "type": "object",
+              "description": "Modern format where endpoints map labels directly to URLs.",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/productDefinition"
+              }
+            }
+          ]
+        }
+      },
+      "additionalProperties": {
+        "type": "string",
+        "description": "Accepts direct labels mapping to URLs for backward-compatible/link-bag formats."
+      }
+    }
+  }
+}

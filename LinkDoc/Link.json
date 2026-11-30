@@ -1,17 +1,1 @@
-{
-  "ApiLinks": [
-    {
-      "FrontLook.Lic": {
-        "Links": [
-          {
-            "D1": "https://localhost:7205",
-            "D2": "in.incredibleinformatics.com/FrontLookLic",
-            "R1": "incredibleinformatics.in/Lics",
-            "R2": "lic.incredibleinformatics.com",
-            "Active": "D1|R2"
-          }
-        ]
-      }
-    }
-  ]
-}
+{"$schema":"./link-discovery-schema.json","version":"1.0","ttlSeconds":86400,"ApiLinks":[{"FrontLook.Lic":{"Links":[{"D1":"https://localhost:7205","D2":"in.incredibleinformatics.com/FrontLookLic","R1":"incredibleinformatics.in/Lics","R2":"lic.incredibleinformatics.com","Active":"D1|R2"}]}}],"Signature":"DZofiJy8qVr7X99ywH+I8n6Q6QpsN/BVjsI9VXNhnICgj7tUFwbdJ9y3oGLj2+mPSn5v91v3zawopYGQYZBwAw==","SignatureVersion":2,"SignatureAlgorithm":"Ed25519","KeyId":"55c6a81d0bca58ecdb6b4d45a70bce1946b57922c72ec30e4d2763ec46deb53d"}
